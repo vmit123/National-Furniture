@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 
 const NAV_ITEMS = [
@@ -148,6 +149,7 @@ export default function Header() {
   };
   const [searchQuery, setSearchQuery] = useState('');
   const { totalCount, wishlist } = useCart();
+  const { admin } = useAuth();
   const navRef = useRef(null);
   const utilityRef = useRef(null);
   const navigate = useNavigate();
@@ -402,8 +404,9 @@ export default function Header() {
               )}
             </Link>
 
-            {/* Notifications */}
-            <div className="relative">
+            {/* Notifications (Admin only) */}
+            {admin && (
+              <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpenUtility(openUtility === 'notifications' ? null : 'notifications')}
@@ -473,7 +476,8 @@ export default function Header() {
                   </div>
                 </div>
               )}
-            </div>
+              </div>
+            )}
 
             {/* Bag */}
             <Link

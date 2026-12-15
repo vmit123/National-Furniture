@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { UserAuthProvider } from './context/UserAuthContext';
 import { CartProvider } from './context/CartContext';
 import Layout from './components/Layout';
+import UserAuthModal from './components/UserAuthModal';
 import Home from './pages/Home';
 import Furniture from './pages/Furniture';
 import ProductDetails from './pages/ProductDetails';
@@ -18,6 +20,7 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import PolicyPage from './pages/PolicyPage';
 import TrackOrder from './pages/TrackOrder';
+import UserDashboard from './pages/UserDashboard';
 import NotFound from './pages/NotFound';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -51,8 +54,10 @@ function ScrollToTop() {
 export default function App() {
   return (
     <AuthProvider>
-      <CartProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <UserAuthProvider>
+        <CartProvider>
+          <UserAuthModal />
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <Routes>
           {/* Admin routes */}
@@ -94,6 +99,7 @@ export default function App() {
                   <Route path="/refund-policy" element={<PolicyPage type="refund" />} />
                   <Route path="/shipping-policy" element={<PolicyPage type="shipping" />} />
                   <Route path="/track-order" element={<TrackOrder />} />
+                  <Route path="/account" element={<UserDashboard />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Layout>
@@ -101,7 +107,8 @@ export default function App() {
           />
         </Routes>
       </BrowserRouter>
-      </CartProvider>
+        </CartProvider>
+      </UserAuthProvider>
     </AuthProvider>
   );
 }

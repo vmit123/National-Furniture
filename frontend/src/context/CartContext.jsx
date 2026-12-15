@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useUserAuth } from './UserAuthContext';
 
 const CartContext = createContext(null);
 const CART_KEY = 'nfi_cart_items';
 const WISHLIST_KEY = 'nfi_wishlist_slugs';
 
 export function CartProvider({ children }) {
+  const { user, openAuthModal } = useUserAuth();
   const [items, setItems] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
@@ -35,7 +37,7 @@ export function CartProvider({ children }) {
     } catch {}
   }, [wishlist]);
 
-  const addToCart = (product, finish = '', quantity = 1) => {
+  const performAddToCart = (product, finish = '', quantity = 1) => {
     const selectedFinish = finish || product.finishOptions?.[0] || 'Standard Finish';
     const key = `${product.slug}__${selectedFinish}`;
     setItems((prev) => {
@@ -61,6 +63,15 @@ export function CartProvider({ children }) {
         },
       ];
     });
+  };
+
+  const addToCart = (product, finish = '', quantity = 1) => {
+    if (!user) {
+      openAuthModal('login', () => performAddToCart(product, finish, quantity));
+      return false;
+    }
+    performAddToCart(product, finish, quantity);
+    return true;
   };
 
   const updateQuantity = (key, delta) => {

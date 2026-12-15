@@ -56,3 +56,17 @@ export async function adminUpdateEnquiry(req, res, next) {
     return next(err);
   }
 }
+
+export async function getMyEnquiries(req, res, next) {
+  try {
+    const email = String(req.query?.email || '').trim().toLowerCase();
+    if (!email) {
+      return sendSuccess(res, [], 'No email provided.');
+    }
+    const all = await listEnquiries({});
+    const mine = all.filter((e) => String(e.email || '').trim().toLowerCase() === email);
+    return sendSuccess(res, mine, 'Appointments fetched successfully.');
+  } catch (err) {
+    return next(err);
+  }
+}

@@ -19,6 +19,12 @@ const orderSchema = new mongoose.Schema(
       enum: ['paid', 'pending', 'delivered', 'refunded'],
       default: 'paid',
     },
+    trackingStep: {
+      type: Number,
+      min: 1,
+      max: 5,
+      default: 1,
+    },
     items: { type: Array, default: [] },
     subtotal: { type: Number, default: 0 },
     discount: { type: Number, default: 0 },

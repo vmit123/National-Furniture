@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ShieldCheck, CheckCircle2, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, AlertCircle, Eye, EyeOff, Megaphone } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
+import { ANNOUNCEMENT_KEY, DEFAULT_ANNOUNCEMENT } from '../../components/AnnouncementBar';
 
 export default function AdminSettings() {
   const { admin } = useAuth();
@@ -15,6 +16,26 @@ export default function AdminSettings() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [headline, setHeadline] = useState(() => {
+    try {
+      return localStorage.getItem(ANNOUNCEMENT_KEY) || DEFAULT_ANNOUNCEMENT;
+    } catch {
+      return DEFAULT_ANNOUNCEMENT;
+    }
+  });
+  const [headlineSaved, setHeadlineSaved] = useState('');
+
+  const handleSaveHeadline = (e) => {
+    e.preventDefault();
+    const trimmed = headline.trim() || DEFAULT_ANNOUNCEMENT;
+    try {
+      localStorage.setItem(ANNOUNCEMENT_KEY, trimmed);
+      window.dispatchEvent(new Event('nfi-announcement-updated'));
+      setHeadline(trimmed);
+      setHeadlineSaved('Top announcement headline updated.');
+      setTimeout(() => setHeadlineSaved(''), 2500);
+    } catch {}
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -185,6 +206,59 @@ export default function AdminSettings() {
         >
           {submitting ? 'Saving...' : 'Save Credentials'}
         </button>
+      </form>
+
+      {/* Top Announcement / Advertisement Headline Editor */}
+      <form
+        onSubmit={handleSaveHeadline}
+        className="bg-alabaster border border-hairline p-6 sm:p-8 space-y-5"
+      >
+        <div className="flex items-center gap-2.5 text-sm font-medium text-charcoal">
+          <Megaphone className="w-4 h-4 text-teak" />
+          <span>Top Advertisement Headline (Looping Banner)</span>
+        </div>
+
+        <div>
+          <label className="block text-xs uppercase tracking-[0.14em] text-muted mb-1">
+            Headline Text
+          </label>
+          <input
+            type="text"
+            value={headline}
+            onChange={(e) => setHeadline(e.target.value)}
+            placeholder={DEFAULT_ANNOUNCEMENT}
+            className="w-full bg-ivory border border-hairline px-3.5 py-2.5 text-sm"
+          />
+        </div>
+
+        {headlineSaved && (
+          <p className="text-xs text-sage flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{headlineSaved}</span>
+          </p>
+        )}
+
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            className="px-6 py-2.5 bg-charcoal text-ivory text-xs uppercase tracking-[0.14em] hover:bg-teak-dark"
+          >
+            Save Headline
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setHeadline(DEFAULT_ANNOUNCEMENT);
+              localStorage.setItem(ANNOUNCEMENT_KEY, DEFAULT_ANNOUNCEMENT);
+              window.dispatchEvent(new Event('nfi-announcement-updated'));
+              setHeadlineSaved('Reset to default headline.');
+              setTimeout(() => setHeadlineSaved(''), 2500);
+            }}
+            className="px-5 py-2.5 border border-hairline bg-ivory text-xs uppercase tracking-[0.14em] text-charcoal hover:border-charcoal"
+          >
+            Reset Default
+          </button>
+        </div>
       </form>
     </div>
   );

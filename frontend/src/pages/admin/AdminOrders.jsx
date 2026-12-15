@@ -4,6 +4,13 @@ import { formatDate, formatINR } from '../../utils/formatters';
 import { api } from '../../services/api';
 
 const STATUS_OPTIONS = ['paid', 'pending', 'delivered', 'refunded'];
+const TRACKING_STEPS = [
+  { step: 1, label: '1. Order Confirmed' },
+  { step: 2, label: '2. Timber & Craftsmanship' },
+  { step: 3, label: '3. Quality Inspection' },
+  { step: 4, label: '4. Out for Delivery' },
+  { step: 5, label: '5. Delivered' },
+];
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -25,7 +32,21 @@ export default function AdminOrders() {
           if (active) setOrders([]);
         }
       });
-    return () => {
+    const handleTrackingStepChange = async (orderId, nextStep) => {
+    const stepNum = Number(nextStep);
+    const updated = orders.map((o) =>
+      o.orderId === orderId ? { ...o, trackingStep: stepNum } : o
+    );
+    setOrders(updated);
+    try {
+      localStorage.setItem('nfi_orders_history', JSON.stringify(updated));
+    } catch {}
+    try {
+      await api.adminUpdateOrderStatus(orderId, { trackingStep: stepNum });
+    } catch {}
+  };
+
+  return () => {
       active = false;
     };
   }, []);
@@ -50,6 +71,20 @@ export default function AdminOrders() {
     } catch {}
     try {
       localStorage.setItem('nfi_orders_history', JSON.stringify(updated));
+    } catch {}
+  };
+
+  const handleTrackingStepChange = async (orderId, nextStep) => {
+    const stepNum = Number(nextStep);
+    const updated = orders.map((o) =>
+      o.orderId === orderId ? { ...o, trackingStep: stepNum } : o
+    );
+    setOrders(updated);
+    try {
+      localStorage.setItem('nfi_orders_history', JSON.stringify(updated));
+    } catch {}
+    try {
+      await api.adminUpdateOrderStatus(orderId, { trackingStep: stepNum });
     } catch {}
   };
 
@@ -145,16 +180,28 @@ export default function AdminOrders() {
                   <td className="p-4 font-semibold text-charcoal tabular-price">
                     {formatINR(ord.total)}
                   </td>
-                  <td className="p-4">
+                  <td className="p-4 space-y-2">
                     <select
                       aria-label={`Payment status for ${ord.orderId}`}
                       value={ord.paymentStatus || 'paid'}
                       onChange={(e) => handleStatusChange(ord.orderId, e.target.value)}
-                      className="bg-ivory border border-hairline px-2.5 py-1.5 text-xs uppercase tracking-wider"
+                      className="w-full bg-ivory border border-hairline px-2.5 py-1.5 text-xs uppercase tracking-wider"
                     >
                       {STATUS_OPTIONS.map((st) => (
                         <option key={st} value={st}>
                           {st}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label={`Tracking stage for ${ord.orderId}`}
+                      value={ord.trackingStep || 1}
+                      onChange={(e) => handleTrackingStepChange(ord.orderId, e.target.value)}
+                      className="w-full bg-ivory border border-hairline px-2.5 py-1.5 text-xs text-charcoal"
+                    >
+                      {TRACKING_STEPS.map((t) => (
+                        <option key={t.step} value={t.step}>
+                          {t.label}
                         </option>
                       ))}
                     </select>

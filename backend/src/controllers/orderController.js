@@ -66,17 +66,34 @@ export async function adminGetOrders(_req, res, next) {
 export async function adminUpdateOrderStatus(req, res, next) {
   try {
     const { orderId } = req.params;
-    const { paymentStatus } = req.body || {};
-    const allowed = ['paid', 'pending', 'delivered', 'refunded'];
-    if (!allowed.includes(paymentStatus)) {
-      return sendError(res, 'Invalid payment status.', 400);
+    const { paymentStatus, trackingStep } = req.body || {};
+    const updateFields = {};
+
+    if (paymentStatus !== undefined) {
+      const allowed = ['paid', 'pending', 'delivered', 'refunded'];
+      if (!allowed.includes(paymentStatus)) {
+        return sendError(res, 'Invalid payment status.', 400);
+      }
+      updateFields.paymentStatus = paymentStatus;
+    }
+
+    if (trackingStep !== undefined) {
+      const stepNum = Number(trackingStep);
+      if (!Number.isInteger(stepNum) || stepNum < 1 || stepNum > 5) {
+        return sendError(res, 'Invalid tracking step (must be 1 to 5).', 400);
+      }
+      updateFields.trackingStep = stepNum;
+    }
+
+    if (Object.keys(updateFields).length === 0) {
+      return sendError(res, 'No valid update fields provided.', 400);
     }
 
     let updated;
     if (isMongoConnected()) {
       updated = await Order.findOneAndUpdate(
         { orderId },
-        { $set: { paymentStatus } },
+        { $set: updateFields },
         { new: true }
       ).lean();
     } else {

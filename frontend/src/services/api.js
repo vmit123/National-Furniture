@@ -233,6 +233,16 @@ export const api = {
 
   // Razorpay Live Gateway
   createRazorpayOrder: (data) => request('/create-order', { method: 'POST', body: data }),
+
+  // Customer Auth (/api/users)
+  userRegister: (data) => request('/users/register', { method: 'POST', body: data }),
+  userLogin: (data) => request('/users/login', { method: 'POST', body: data }),
+  userGoogleAuth: (credential) => request('/users/google', { method: 'POST', body: { credential } }),
+  userMe: (token) =>
+    request('/users/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+  getMyEnquiries: (email) => request(`/enquiries/mine?email=${encodeURIComponent(email)}`),
   verifyRazorpayPayment: (data) => request('/verify-payment', { method: 'POST', body: data }),
 
   // Cloudinary Image Upload

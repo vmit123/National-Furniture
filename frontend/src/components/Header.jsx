@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { useCart } from '../context/CartContext';
+import { useUserAuth } from '../context/UserAuthContext';
 import { api } from '../services/api';
 
 const NAV_ITEMS = [
@@ -148,6 +149,7 @@ export default function Header() {
   };
   const [searchQuery, setSearchQuery] = useState('');
   const { totalCount, wishlist } = useCart();
+  const { user, openAuthModal, logout: userLogout } = useUserAuth();
   const navRef = useRef(null);
   const utilityRef = useRef(null);
   const navigate = useNavigate();
@@ -369,20 +371,61 @@ export default function Header() {
                 <User className="w-[18px] h-[18px]" aria-hidden="true" />
               </button>
               {openUtility === 'account' && (
-                <div className="absolute right-0 top-full mt-3 w-48 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50 divide-y divide-line">
+                <div className="absolute right-0 top-full mt-3 w-52 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50 divide-y divide-line">
+                  {user ? (
+                    <>
+                      <div className="px-4 py-3 bg-ivory/70">
+                        <p className="text-xs font-semibold text-ink truncate">{user.name}</p>
+                        <p className="text-[11px] text-mute truncate">{user.email}</p>
+                      </div>
+                      <Link
+                        to="/account"
+                        onClick={() => setOpenUtility(null)}
+                        className="block px-4 py-2.5 text-sm font-medium text-ink hover:bg-ivory hover:text-teak transition-colors"
+                      >
+                        My Account
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenUtility(null);
+                          userLogout();
+                        }}
+                        className="w-full text-left px-4 py-2.5 text-sm text-mute hover:bg-ivory hover:text-ink transition-colors"
+                      >
+                        Sign Out
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenUtility(null);
+                          openAuthModal('login');
+                        }}
+                        className="w-full text-left px-4 py-3 text-sm font-medium text-ink hover:bg-ivory hover:text-teak transition-colors"
+                      >
+                        Sign In
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenUtility(null);
+                          openAuthModal('register');
+                        }}
+                        className="w-full text-left px-4 py-3 text-sm text-mute hover:bg-ivory hover:text-ink transition-colors"
+                      >
+                        Create Account
+                      </button>
+                    </>
+                  )}
                   <Link
                     to="/admin/login"
                     onClick={() => setOpenUtility(null)}
-                    className="block px-4 py-3 text-sm font-medium text-ink hover:bg-ivory hover:text-teak transition-colors"
+                    className="block px-4 py-2.5 text-xs text-mute hover:bg-ivory hover:text-teak transition-colors"
                   >
-                    Sign In
-                  </Link>
-                  <Link
-                    to="/contact#enquiry"
-                    onClick={() => setOpenUtility(null)}
-                    className="block px-4 py-3 text-sm text-mute hover:bg-ivory hover:text-ink transition-colors"
-                  >
-                    Create Account
+                    Admin Portal
                   </Link>
                 </div>
               )}

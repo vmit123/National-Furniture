@@ -110,7 +110,7 @@ export default function AdminLogin() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@nationalfurniture.in"
+                placeholder="Enter admin email"
                 className="w-full bg-ivory border border-hairline px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-teak"
               />
             </div>

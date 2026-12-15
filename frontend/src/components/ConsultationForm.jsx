@@ -176,7 +176,7 @@ export default function ConsultationForm({
           <input
             id={`fullName-${sourcePage}`}
             type="text"
-            placeholder="e.g., Arjun Deshpande"
+            placeholder="Your full name"
             className={inputClass}
             {...register('fullName')}
           />
@@ -192,7 +192,7 @@ export default function ConsultationForm({
           <input
             id={`phone-${sourcePage}`}
             type="tel"
-            placeholder="+91 98450 00000"
+            placeholder="Your phone number"
             className={inputClass}
             {...register('phone')}
           />
@@ -210,7 +210,7 @@ export default function ConsultationForm({
           <input
             id={`email-${sourcePage}`}
             type="email"
-            placeholder="name@domain.com"
+            placeholder="you@example.com"
             className={inputClass}
             {...register('email')}
           />

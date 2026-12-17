@@ -420,13 +420,6 @@ export default function Header() {
                       </button>
                     </>
                   )}
-                  <Link
-                    to="/admin/login"
-                    onClick={() => setOpenUtility(null)}
-                    className="block px-4 py-2.5 text-xs text-mute hover:bg-ivory hover:text-teak transition-colors"
-                  >
-                    Admin Portal
-                  </Link>
                 </div>
               )}
             </div>

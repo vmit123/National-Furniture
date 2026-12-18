@@ -1,6 +1,7 @@
 import { createEnquiry, listEnquiries, updateEnquiry } from '../utils/repository.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
 import { createEventNotification } from './notificationController.js';
+import { sendConfirmationEmail, sendConfirmationSMS } from '../utils/confirmationSender.js';
 
 export async function submitEnquiry(req, res, next) {
   try {
@@ -17,6 +18,23 @@ export async function submitEnquiry(req, res, next) {
       });
     } catch {
       // Never block enquiry submission if notification creation fails
+    }
+
+    try {
+      const msg = `Thank you, ${created.fullName}. Your ${created.interest} consultation request with National Furniture & Interiors has been received.`;
+      await Promise.allSettled([
+        sendConfirmationEmail({
+          to: created.email,
+          subject: 'Consultation Request Confirmed — National Furniture & Interiors',
+          text: msg,
+        }),
+        sendConfirmationSMS({
+          to: created.phone,
+          body: msg,
+        }),
+      ]);
+    } catch {
+      // Never block enquiry submission if email/SMS fails
     }
     return sendSuccess(
       res,

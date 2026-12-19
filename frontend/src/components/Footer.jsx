@@ -97,8 +97,8 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brass shrink-0 mt-1" aria-hidden="true" />
                 <p className="leading-relaxed">
-                  Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, BDA Layout, HSR Layout,
-                  Bengaluru, Karnataka 560102
+                  #1315, 24th Main Road, Opposite to Purva Fairmont Apartment,
+                  Sector-2, HSR Layout, Bangalore-560102
                 </p>
               </div>
               <div className="flex items-center gap-2.5">
@@ -112,7 +112,7 @@ export default function Footer() {
                 <span>Mon–Sun 10:00 AM – 8:30 PM</span>
               </div>
               <a
-                href="https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102"
+                href="https://maps.google.com/?q=1315+24th+Main+Road+Opposite+to+Purva+Fairmont+Apartment+Sector-2+HSR+Layout+Bangalore+560102"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-brass hover:text-ivory transition-colors pt-1"

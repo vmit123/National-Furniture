@@ -73,7 +73,7 @@ export default function MobileMenu({ open, onClose, items }) {
         <div className="pt-8 mt-8 border-t border-hairline space-y-3 text-xs text-stone">
           <div className="flex items-start gap-2.5">
             <MapPin className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
-            <span>Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, HSR Layout, Bengaluru 560102</span>
+            <span>#1315, 24th Main Road, Opposite to Purva Fairmont Apartment, Sector-2, HSR Layout, Bangalore-560102</span>
           </div>
           <div className="flex items-center gap-2.5">
             <Phone className="w-4 h-4 text-teak shrink-0" aria-hidden="true" />

@@ -57,7 +57,7 @@ function downloadPdfReceipt(order) {
   <div class="header">
     <div>
       <div class="brand">National Furniture &amp; Interiors</div>
-      <div class="sub">HSR Layout Experience Studio · Sec-02, 24th Main Rd, Bengaluru 560102 · +91 96636 28302</div>
+      <div class="sub">HSR Layout Experience Studio · #1315, 24th Main Road, Opposite to Purva Fairmont Apartment, Sector-2, HSR Layout, Bangalore-560102 · +91 96636 28302</div>
     </div>
     <div style="text-align:right;">
       <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:#8B5E3C;font-weight:700;">Payment Receipt</div>

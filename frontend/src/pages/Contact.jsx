@@ -6,10 +6,10 @@ const STUDIOS = [
   {
     name: 'HSR Layout Experience Studio',
     city: 'Bengaluru',
-    address: 'Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, BDA Layout, HSR Layout, Bengaluru, Karnataka 560102',
+    address: '#1315, 24th Main Road, Opposite to Purva Fairmont Apartment, Sector-2, HSR Layout, Bangalore-560102',
     phone: '+91 96636 28302',
     hours: 'Mon–Sun 10:00 AM – 8:30 PM',
-    mapUrl: 'https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102',
+    mapUrl: 'https://maps.google.com/?q=1315+24th+Main+Road+Opposite+to+Purva+Fairmont+Apartment+Sector-2+HSR+Layout+Bangalore+560102',
   }
 ];
 
@@ -81,8 +81,8 @@ export default function Contact() {
             <div className="p-5 rounded-2xl bg-linen/70 border border-hairline text-xs text-stone flex items-start gap-3">
               <Mail className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-charcoal">Studio Desk Email (Illustrative)</p>
-                <p className="mt-0.5">concierge@nfiatelier.example · Verify official contact details before production.</p>
+                <p className="font-semibold text-charcoal">Studio Desk Email</p>
+                <p className="mt-0.5">nationalfurniture07@gmail.com · www.nationalfurnitureindia.co.in</p>
               </div>
             </div>
           </div>
